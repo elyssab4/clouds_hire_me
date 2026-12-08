@@ -1,196 +1,305 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Cloud - Digital Artist and Game Designer</title>
-    <style>
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cloud - Digital Artist and Game Designer</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
-        body {
-            font-family: Arial, Helvetica, sans-serif;
-            background-color: #e0f2fe;
-            color: #1e293b;
-            line-height: 1.6;
-        }
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background-color: #e0f2fe;
+      color: #1e293b;
+      line-height: 1.6;
+      overflow-x: hidden;
+      position: relative;
+      min-height: 100vh;
+    }
 
-        .container {
-            max-width: 750px;
-            margin: 0 auto;
-            padding: 50px 20px;
-        }
+    /* Background Cloud Container */
+    .cloud-bg {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
 
-        header {
-            border-bottom: 1px solid #bae6fd;
-            padding-bottom: 30px;
-            margin-bottom: 30px;
-        }
+    /* Cloud Shape */
+    .cloud {
+      position: absolute;
+      background: rgba(255, 255, 255, 0.75);
+      border-radius: 100px;
+      animation: bounce-float 6s ease-in-out infinite;
+    }
 
-        .status {
-            display: inline-block;
-            font-size: 14px;
-            font-weight: bold;
-            color: #2563eb;
-            background-color: #ffffff;
-            padding: 4px 12px;
-            border-radius: 4px;
-            margin-bottom: 12px;
-        }
+    .cloud::before,
+    .cloud::after {
+      content: '';
+      position: absolute;
+      background: inherit;
+      border-radius: 50%;
+    }
 
-        h1 {
-            font-size: 40px;
-            margin-bottom: 8px;
-        }
+    /* Individual Cloud Sizes & Positions */
+    .c1 {
+      width: 120px;
+      height: 40px;
+      top: 12%;
+      left: 8%;
+      animation-duration: 5s;
+    }
+    .c1::before { width: 55px; height: 55px; top: -28px; left: 18px; }
+    .c1::after { width: 40px; height: 40px; top: -18px; right: 20px; }
 
-        .subtitle {
-            font-size: 18px;
-            color: #475569;
-            margin-bottom: 20px;
-        }
+    .c2 {
+      width: 160px;
+      height: 50px;
+      top: 25%;
+      right: 10%;
+      animation-duration: 7s;
+      animation-delay: 1s;
+    }
+    .c2::before { width: 70px; height: 70px; top: -35px; left: 25px; }
+    .c2::after { width: 50px; height: 50px; top: -22px; right: 25px; }
 
-        .btn {
-            display: inline-block;
-            background-color: #0f172a;
-            color: #ffffff;
-            padding: 10px 20px;
-            border-radius: 6px;
-            text-decoration: none;
-            font-size: 15px;
-            font-weight: bold;
-        }
+    .c3 {
+      width: 100px;
+      height: 34px;
+      top: 58%;
+      left: 5%;
+      animation-duration: 5.5s;
+      animation-delay: 2s;
+    }
+    .c3::before { width: 45px; height: 45px; top: -22px; left: 15px; }
+    .c3::after { width: 35px; height: 35px; top: -15px; right: 15px; }
 
-        .btn:hover {
-            background-color: #2563eb;
-        }
+    .c4 {
+      width: 140px;
+      height: 45px;
+      bottom: 15%;
+      right: 12%;
+      animation-duration: 6.5s;
+      animation-delay: 0.5s;
+    }
+    .c4::before { width: 65px; height: 65px; top: -32px; left: 20px; }
+    .c4::after { width: 45px; height: 45px; top: -20px; right: 22px; }
 
-        section {
-            margin-bottom: 35px;
-        }
+    .c5 {
+      width: 90px;
+      height: 30px;
+      bottom: 8%;
+      left: 22%;
+      animation-duration: 4.8s;
+      animation-delay: 1.5s;
+    }
+    .c5::before { width: 40px; height: 40px; top: -20px; left: 14px; }
+    .c5::after { width: 30px; height: 30px; top: -12px; right: 14px; }
 
-        h2 {
-            font-size: 16px;
-            text-transform: uppercase;
-            color: #475569;
-            margin-bottom: 12px;
-        }
+    /* Bouncing Keyframes */
+    @keyframes bounce-float {
+      0%, 100% {
+        transform: translateY(0px);
+      }
+      50% {
+        transform: translateY(-18px);
+      }
+    }
 
-        p {
-            margin-bottom: 14px;
-            font-size: 16px;
-        }
+    /* Main Content Layer */
+    .container {
+      position: relative;
+      z-index: 1;
+      max-width: 750px;
+      margin: 0 auto;
+      padding: 50px 20px;
+    }
 
-        .grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 20px;
-        }
+    header {
+      border-bottom: 1px solid #bae6fd;
+      padding-bottom: 30px;
+      margin-bottom: 30px;
+    }
 
-        .box {
-            background-color: #ffffff;
-            border: 1px solid #bae6fd;
-            border-radius: 8px;
-            padding: 20px;
-        }
+    .status {
+      display: inline-block;
+      font-size: 14px;
+      font-weight: bold;
+      color: #2563eb;
+      background-color: #ffffff;
+      padding: 4px 12px;
+      border-radius: 4px;
+      margin-bottom: 12px;
+    }
 
-        .box h3 {
-            font-size: 18px;
-            margin-bottom: 10px;
-        }
+    h1 {
+      font-size: 40px;
+      margin-bottom: 8px;
+    }
 
-        ul {
-            list-style: none;
-        }
+    .subtitle {
+      font-size: 18px;
+      color: #475569;
+      margin-bottom: 20px;
+    }
 
-        li {
-            padding: 8px 0;
-            color: #334155;
-            font-size: 15px;
-            border-bottom: 1px solid #e2e8f0;
-        }
+    .btn {
+      display: inline-block;
+      background-color: #0f172a;
+      color: #ffffff;
+      padding: 10px 20px;
+      border-radius: 6px;
+      text-decoration: none;
+      font-size: 15px;
+      font-weight: bold;
+      transition: background-color 0.2s ease;
+    }
 
-        li:last-child {
-            border-bottom: none;
-        }
+    .btn:hover {
+      background-color: #2563eb;
+    }
 
-        footer {
-            border-top: 1px solid #bae6fd;
-            padding-top: 25px;
-            margin-top: 40px;
-            display: flex;
-            justify-content: space-between;
-            flex-wrap: wrap;
-            gap: 10px;
-            font-size: 14px;
-            color: #475569;
-        }
+    section {
+      margin-bottom: 35px;
+    }
 
-        footer a {
-            color: #2563eb;
-            text-decoration: none;
-            font-weight: bold;
-        }
+    h2 {
+      font-size: 16px;
+      text-transform: uppercase;
+      color: #475569;
+      margin-bottom: 12px;
+    }
 
-        @media (max-width: 600px) {
-            .grid {
-                grid-template-columns: 1fr;
-            }
-        }
-    </style>
+    p {
+      margin-bottom: 14px;
+      font-size: 16px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    .box {
+      background-color: rgba(255, 255, 255, 0.92);
+      border: 1px solid #bae6fd;
+      border-radius: 8px;
+      padding: 20px;
+    }
+
+    .box h3 {
+      font-size: 18px;
+      margin-bottom: 10px;
+    }
+
+    ul {
+      list-style: none;
+    }
+
+    li {
+      padding: 8px 0;
+      color: #334155;
+      font-size: 15px;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    li:last-child {
+      border-bottom: none;
+    }
+
+    footer {
+      border-top: 1px solid #bae6fd;
+      padding-top: 25px;
+      margin-top: 40px;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 14px;
+      color: #475569;
+    }
+
+    footer a {
+      color: #2563eb;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    @media (max-width: 600px) {
+      .grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
 </head>
 <body>
 
-    <div class="container">
-        <header>
-            <div class="status">Open to Opportunities</div>
-            <h1>Cloud</h1>
-            <p class="subtitle">Digital Artist, Game Designer, and Web Development Student</p>
-            <a href="mailto:cloudr3@nycstudents.net" class="btn">Get in Touch</a>
-        </header>
+  <!-- Decorative Background Clouds -->
+  <div class="cloud-bg" aria-hidden="true">
+    <div class="cloud c1"></div>
+    <div class="cloud c2"></div>
+    <div class="cloud c3"></div>
+    <div class="cloud c4"></div>
+    <div class="cloud c5"></div>
+  </div>
 
-        <section>
-            <h2>About Me</h2>
-            <p>
-                I am an aspiring digital artist and game designer currently studying Web and App Development. I focus on combining creative visual storytelling with interactive design to build engaging digital experiences.
-            </p>
-            <p>
-                Known by peers as approachable, kind, and supportive, I bring positive energy and strong collaboration skills to every team environment.
-            </p>
-        </section>
+  <div class="container">
+    <header>
+      <div class="status">Open to Opportunities</div>
+      <h1>Cloud</h1>
+      <p class="subtitle">Digital Artist, Game Designer, and Web Development Student</p>
+      <a href="mailto:cloudr3@nycstudents.net" class="btn">Get in Touch</a>
+    </header>
 
-        <section class="grid">
-            <div class="box">
-                <h3>Core Focus</h3>
-                <ul>
-                    <li>Digital Illustration and Concept Art</li>
-                    <li>Game Design and Interactive Media</li>
-                    <li>Web Development (HTML and CSS)</li>
-                    <li>Creative Team Collaboration</li>
-                </ul>
-            </div>
+    <section>
+      <h2>About Me</h2>
+      <p>
+        I am an aspiring digital artist and game designer currently studying Web and App Development. I focus on combining creative visual storytelling with interactive design to build engaging digital experiences.
+      </p>
+      <p>
+        Known by peers as approachable, kind, and supportive, I bring positive energy and strong collaboration skills to every team environment.
+      </p>
+    </section>
 
-            <div class="box">
-                <h3>Work Ethic and Values</h3>
-                <ul>
-                    <li><strong>People-First:</strong> Reliable, empathetic, and communicative teammate.</li>
-                    <li><strong>Passion-Driven:</strong> Dedicated to producing high quality, enjoyable work.</li>
-                    <li><strong>Goal-Oriented:</strong> Focused on long-term creative and professional growth.</li>
-                </ul>
-            </div>
-        </section>
+    <section class="grid">
+      <div class="box">
+        <h3>Core Focus</h3>
+        <ul>
+          <li>Digital Illustration and Concept Art</li>
+          <li>Game Design and Interactive Media</li>
+          <li>Web Development (HTML and CSS)</li>
+          <li>Creative Team Collaboration</li>
+        </ul>
+      </div>
 
-        <footer>
-            <div>
-                <strong>Contact:</strong> <a href="mailto:cloudr3@nycstudents.net">cloud@nycstudents.net</a>
-            </div>
-            <div>
-                Web and App Development Portfolio - 2026
-            </div>
-        </footer>
-    </div>
+      <div class="box">
+        <h3>Work Ethic and Values</h3>
+        <ul>
+          <li><strong>People-First:</strong> Reliable, empathetic, and communicative teammate.</li>
+          <li><strong>Passion-Driven:</strong> Dedicated to producing high quality, enjoyable work.</li>
+          <li><strong>Goal-Oriented:</strong> Focused on long-term creative and professional growth.</li>
+        </ul>
+      </div>
+    </section>
+
+    <footer>
+      <div>
+        <strong>Contact:</strong> <a href="mailto:cloudr3@nycstudents.net">cloudr3@nycstudents.net</a>
+      </div>
+      <div>
+        Web and App Development Portfolio - 2026
+      </div>
+    </footer>
+  </div>
 
 </body>
 </html>
